@@ -1,7 +1,7 @@
 # cloud watch
 variable "enable_schedule" {
   type        = bool
-  default     = false
+  default     = true
   description = "Defines if the function should be sheduled to run."
 }
 
