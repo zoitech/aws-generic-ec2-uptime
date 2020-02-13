@@ -58,6 +58,10 @@ resource "aws_cloudwatch_log_metric_filter" "lambda_python_error" {
     name      = "lambda-ec2-uptime_python-error"
     value     = "1"
   }
+
+  depends_on = [
+    aws_cloudwatch_log_group.ec2_uptime,
+  ]
 }
 
 resource "aws_cloudwatch_metric_alarm" "lambda_python_error" {
