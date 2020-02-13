@@ -19,7 +19,7 @@ resource "aws_lambda_function" "uptime" {
   timeout = var.timeout
 
   environment {
-    variables = var.env_variables
+    variables = local.env_variables
   }
 
   depends_on = [data.archive_file.function]
