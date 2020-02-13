@@ -4,25 +4,53 @@ Terraform module for managing EC2 instance server online and offline times
 
 ## Description
 
+Terraform module which uses lambda for managing EC2 uptimes.
+
 This module creates the following resources:
 
-* Cloudwatch event rule + target (optional)
-* IAM role and policies for the lambda
 * Lambda function
+* IAM Role
+* IAM Policy
+* Cloudwatch Event
+* Cloudwatch Alarm
+* SNS Topic
 
-## Default Variable Values
+## Usage
 
-### Enable Cloudwatch Trigger
-
-By default "enable_schedule" is set to "false"
+```hcl
+module "iam_saml" {
+  source = "git::https://git.zoi.de/terraform-library/aws-generic-ec2-uptime.git"
+  # cloudwatch
+  enable_schedule = true
+  schedule = "0 * * * ? *"
+  # sns
+  sns_topic_name_ec2_uptime = "ec2-uptime"
+  # iam
+  function_role_name = "lambda-ec2-uptime"
+  # lambda
+  function_name                = "ec2-uptime"
+  timeout                      = "180"
+  env_uptime_variables         = = {
+    UPTIME_24x7    = "4-n;4-n;4-n;4-n;4-n;4-n;4-n"
+    UPTIME_0x7     = "n-20;n-20;n-20;n-20;n-20;n-20;n-20"
+    UPTIME_24x5    = "4-n;4-n;4-n;4-n;4-20;n-20;n-20"
+    UPTIME_24x6    = "4-n;4-n;4-n;4-n;4-n;4-20;n-20"
+    UPTIME_14x5    = "4-20;4-20;4-20;4-20;4-20;n-20;n-20"
+    UPTIME_14x6    = "4-20;4-20;4-20;4-20;4-n;4-20;n-20"
+    UPTIME_DEFAULT = "n-n;n-n;n-n;n-n;n-n;n-n;n-n"
+  }
+  env_uptime_tag_name_variable = "uptime"
+  env_mode_variable            = "ENFORCE"
+}
+```
 
 ### Cron Job Schedule
 
 By default "schedule" is set to "0 * * * ? *", which will cause cloudwatch to trigger the lambda once every hour on the hour.
 
-### Uptime Values
+### Lambda Uptime Environment Variable Values
 
-EC2 servers are managed via their "uptime" tag. The following uptime tag values to be checked are defined by default via the variable "env_variables":
+The following uptime tag values are defined and evaluated by default via the variable "env_uptime_variables" (within lambda environment variables):
 
 * UPTIME_24x7    = "4-n;4-n;4-n;4-n;4-n;4-n;4-n"
 * UPTIME_0x7     = "n-20;n-20;n-20;n-20;n-20;n-20;n-20"
@@ -30,27 +58,48 @@ EC2 servers are managed via their "uptime" tag. The following uptime tag values 
 * UPTIME_24x6    = "4-n;4-n;4-n;4-n;4-n;4-20;n-20"
 * UPTIME_14x5    = "4-20;4-20;4-20;4-20;4-20;n-20;n-20"
 * UPTIME_14x6    = "4-20;4-20;4-20;4-20;4-n;4-20;n-20"
+* UPTIME_DEFAULT = "n-n;n-n;n-n;n-n;n-n;n-n;n-n"
 
 There are 7 blocks (mo-so) sperated by a ";".  
-The left side of the block describes the start time, and the righthand side the stop time.  
+The left hand side of the block describes the start time, and the right hand side the stop time.  
 A value of "n" implies the server's start or stop time should not be checked or handled.  
 
 
 Examples:
-- `8-n`: start at 8am, never stop.
-- `8-22`: start at 8am, stop at 10pm.
-- `n-22`: never start, stop at 10pm.
+- `8-n`: start at 8am, never stops.
+- `8-22`: start at 8am, stops at 10pm.
+- `n-22`: never start, stops at 10pm.
 
 
-```UPTIME_DEFAULT```: The default value if nothing is specified.
+If no valid uptime is configured in the ec2 "uptime" tag (does not match the lambda uptime environment variables), **the UPTIME_DEFAULT = "n-n;n-n;n-n;n-n;n-n;n-n;n-n"** will be used. This will **not** start or stop an ec2 instance.
+
 ```UPTIME_<Alias>```: The resolution of an alias in the "uptime"'s tag value such as 24x7, will result to: (UPTIME_24x7).
 
-## Usage
+#### Enforce/Permissive Mode
+
+By default the variable "env_mode_variable" is set to "ENFORCE". This can also be set to "PERMISSIVE", which will prevent the lambda function from starting or stopping all ec2 instances.
+
+### ec2 Uptime Tag
+
+ec2 instances are managed via their "uptime" tag. By default the tag key's name is "uptime", but this can be changed if you desire.
+
+Based on the default configuration mentioned above, the following values would be supported in an ec2' "uptime" tag:
 
 ```hcl
-module "svc_uptime" {
-  source          = "git::https://github.com/zoitech/terraform-aws-lambda-uptime?ref=1.0.0"
-  enable_schedule = true
-  schedule        = "0 * * * ? *"
+24x7
+0x7
+24x5
+24x6
+14x5
+14x6
+```
+
+### To reference a tagged version
+
+Please refer to [CHANGELOG.md](CHANGELOG.md) for the latest release.
+
+```hcl
+module "iam_saml" {
+  source = "git::https://git.zoi.de/terraform-library/aws-generic-ec2-uptime.git?ref=1.0.0"  
 }
 ```
