@@ -12,13 +12,6 @@ variable "schedule" {
   description = "When cloudwatch will trigger the function ."
 }
 
-# sns
-variable "sns_topic_name_ec2_uptime" {
-  description = "The name of the SNS topic for the EC2 uptime alarm notifications."
-  type        = string
-  default     = "lambda-ec2-uptime-error"
-}
-
 # iam
 variable "function_role_name" {
   type        = string
@@ -36,28 +29,17 @@ variable "role_permissions" {
 variable "function_name" {
   type        = string
   description = "The name of the function"
-  default     = "ec2-uptime"
+  default     = "svc-ec2-uptime"
 }
-
-# variable "handler" {
-#   type        = string
-#   description = "The handler of the function."
-#   default     = "start_stop.lambda_handler"
-# }
-
-# variable "runtime" {
-#   type        = string
-#   default     = "python3.6"
-#   description = "The language of the function is written in."
-# }
 
 variable "timeout" {
   type        = string
-  default     = "120"
+  default     = "180"
   description = "How long the lambda should run before being stopped in seconds"
 }
 
-variable "env_variables" {
+# lambda environment variables
+variable "env_uptime_variables" {
   description = "A map of the required environment variables"
   type        = map(string)
   default = {
@@ -68,9 +50,19 @@ variable "env_variables" {
     UPTIME_14x5    = "4-20;4-20;4-20;4-20;4-20;n-20;n-20"
     UPTIME_14x6    = "4-20;4-20;4-20;4-20;4-n;4-20;n-20"
     UPTIME_DEFAULT = "n-n;n-n;n-n;n-n;n-n;n-n;n-n"
-    UPTIME_TAG     = "uptime"
-    MODE           = "ENFORCE" #"PERMISSIVE"
   }
+}
+
+variable "env_uptime_tag_name_variable" {
+  description = "Uptime tag name"
+  type        = string
+  default     = "uptime"
+}
+
+variable "env_mode_variable" {
+  description = "Enforce or set lambda to permissive"
+  type        = string
+  default     = "ENFORCE" #"PERMISSIVE"
 }
 
 
