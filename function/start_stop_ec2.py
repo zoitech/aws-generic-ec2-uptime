@@ -7,7 +7,7 @@ import logging
 logger = logging.getLogger()
 logger.setLevel(logging.INFO)
 
-def lambda_handler():
+def lambda_handler(event, context):
     mode = os.environ.get('MODE','PERMISSIVE')
     regions = aws_helper.load_regions()
     # for region in regions:
