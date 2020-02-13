@@ -17,6 +17,15 @@ This module creates the following resources:
 
 ## Usage
 
+The module requires no inputs to run:
+
+```hcl
+module "iam_saml" {
+  source = "git::https://git.zoi.de/terraform-library/aws-generic-ec2-uptime.git"
+```
+
+However it is possible to amend most variables such as schedule, names etc if desired:
+
 ```hcl
 module "iam_saml" {
   source = "git::https://git.zoi.de/terraform-library/aws-generic-ec2-uptime.git"
@@ -28,7 +37,7 @@ module "iam_saml" {
   # iam
   function_role_name = "lambda-ec2-uptime"
   # lambda
-  function_name                = "ec2-uptime"
+  function_name                = "svc-ec2-uptime"
   timeout                      = "180"
   env_uptime_variables         = = {
     UPTIME_24x7    = "4-n;4-n;4-n;4-n;4-n;4-n;4-n"

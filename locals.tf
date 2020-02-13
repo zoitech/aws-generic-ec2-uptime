@@ -2,5 +2,19 @@ locals {
   #filename         = replace(replace(var.source_data, "/", "_"), "\\", "_")
   filename         = "function"
   enable_schedule  = (var.enable_schedule == true ? 1 : 0)
-  role_permissions = (var.role_permissions == "" ? file("${path.module}/svc_uptime.json") : var.role_permissions)
+  role_permissions = (var.role_permissions == "" ? file("${path.module}/svc_ec2_uptime.json") : var.role_permissions)
+
+  # sns
+  sns_topic_name_ec2_uptime = "lambda-${var.function_name}-error"
+
+  # lambda environment variables
+  env_variables = merge(var.env_uptime_variables, local.env_uptime_tag_name_variable, local.env_mode_variable)
+
+  env_uptime_tag_name_variable = {
+    UPTIME_TAG = var.env_uptime_tag_name_variable
+  }
+
+  env_mode_variable = {
+    MODE = var.env_mode_variable #"PERMISSIVE"
+  }
 }

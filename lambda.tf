@@ -14,7 +14,7 @@ resource "aws_lambda_function" "uptime" {
   source_code_hash = data.archive_file.function.output_base64sha256
 
   role    = aws_iam_role.lambda.arn
-  handler = "start_stop.lambda_handler"
+  handler = "start_stop_ec2.lambda_handler"
   runtime = "python3.6"
   timeout = var.timeout
 
