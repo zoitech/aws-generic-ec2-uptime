@@ -1,0 +1,26 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [{
+      "Action": [
+        "ec2:Describe*",
+        "ec2:CreateTags",
+        "ec2:StartInstances",
+        "ec2:StopInstances"
+      ],
+      "Resource": "*",
+      "Effect": "Allow"
+    },
+    {
+      "Action": [
+        "ec2:StopInstances"
+      ],
+      "Effect": "Deny",
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "ec2:ResourceTag/Uptime": "24x7"
+        }
+      }
+    }
+  ]
+}
