@@ -33,7 +33,7 @@ resource "aws_cloudwatch_metric_alarm" "lambda_execution_error" {
   # }
 
   alarm_description = "Lambda ec2 uptime error"
-  alarm_actions     = [aws_sns_topic.ec2_uptime.arn]
+  alarm_actions     = [aws_sns_topic.alarm_ec2_uptime.arn]
 }
 
 ## python specific errors
