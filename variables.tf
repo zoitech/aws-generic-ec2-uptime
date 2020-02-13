@@ -12,11 +12,18 @@ variable "schedule" {
   description = "When cloudwatch will trigger the function ."
 }
 
+# sns
+variable "sns_topic_name_ec2_uptime" {
+  description = "The name of the SNS topic for the EC2 uptime alarm notifications."
+  type        = string
+  default     = "lambda-ec2-uptime-error"
+}
+
 # iam
 variable "function_role_name" {
   type        = string
   description = "The name of the function role."
-  default     = "lambda-svc-uptime"
+  default     = "lambda-svc-ec2-uptime"
 }
 
 variable "role_permissions" {
@@ -29,7 +36,7 @@ variable "role_permissions" {
 variable "function_name" {
   type        = string
   description = "The name of the function"
-  default     = "svc-uptime"
+  default     = "ec2-uptime"
 }
 
 # variable "handler" {
