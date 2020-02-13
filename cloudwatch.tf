@@ -12,6 +12,16 @@ resource "aws_cloudwatch_event_target" "uptime_lambda" {
   arn       = aws_lambda_function.uptime.arn
 }
 
+# log group
+resource "aws_cloudwatch_log_group" "ec2_uptime" {
+  name = local.ec2_uptime_log_group
+
+  tags = {
+    Environment = "production"
+    Application = "serviceA"
+  }
+}
+
 # lambda function monitoring/alarms
 ## General lambda execution error
 resource "aws_cloudwatch_metric_alarm" "lambda_execution_error" {
@@ -41,7 +51,7 @@ resource "aws_cloudwatch_metric_alarm" "lambda_execution_error" {
 resource "aws_cloudwatch_log_metric_filter" "lambda_python_error" {
   name           = "lambda-ec2-uptime_python-error"
   pattern        = "?Error ?error ?ERROR"
-  log_group_name = "/aws/lambda/${var.function_name}"
+  log_group_name = local.ec2_uptime_log_group
 
   metric_transformation {
     namespace = "LogMetrics"

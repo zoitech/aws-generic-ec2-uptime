@@ -4,6 +4,10 @@ locals {
   enable_schedule  = (var.enable_schedule == true ? 1 : 0)
   role_permissions = (var.role_permissions == "" ? file("${path.module}/svc_ec2_uptime.json") : var.role_permissions)
 
+  # cloudwatch
+  # log group
+  ec2_uptime_log_group = "/aws/lambda/${var.function_name}"
+
   # sns
   sns_topic_name_ec2_uptime = "lambda-${var.function_name}-error"
 
