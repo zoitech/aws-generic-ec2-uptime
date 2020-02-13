@@ -20,14 +20,14 @@ This module creates the following resources:
 The module requires no inputs to run:
 
 ```hcl
-module "iam_saml" {
+module "ec2_uptime" {
   source = "git::https://git.zoi.de/terraform-library/aws-generic-ec2-uptime.git"
 ```
 
 However it is possible to amend most variables such as schedule, names etc if desired:
 
 ```hcl
-module "iam_saml" {
+module "ec2_uptime" {
   source = "git::https://git.zoi.de/terraform-library/aws-generic-ec2-uptime.git"
   # cloudwatch
   enable_schedule = true
