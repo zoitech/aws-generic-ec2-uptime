@@ -17,8 +17,8 @@ resource "aws_cloudwatch_log_group" "ec2_uptime" {
   name = local.ec2_uptime_log_group
 
   tags = {
-    Environment = "production"
-    Application = "serviceA"
+    creation   = "terraform"
+    department = "zoi"
   }
 }
 
