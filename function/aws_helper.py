@@ -4,8 +4,6 @@ import re
 import logging
 logger = logging.getLogger()
 
-# ec2 = boto3.client('ec2',region_name='eu-west-1')
-
 def load_regions():
     """Returns a list of all regions.
         Params:
@@ -128,56 +126,3 @@ def res_log(id,message,lvl=logging.INFO):
     """
     full_message="{id}\t{message}".format(id=id,message=message)
     logger.log(lvl, full_message)
-
-# def get_configTag_value(tags,keyname):
-#     """Returns the value a Key keyname of a Key/Value map. If not found the value is None
-#     This function is for AWS config where key/value are written lowerCase other then on the rest of the APIs.
-
-#     """
-#     if keyname in tags:
-#         return tags[keyname]
-#     return None
-
-# def load_sgs(region):
-#     """Returns a list of all security groups in the given region.
-
-#     """
-#     ec2 = boto3.client('ec2',region)
-#     security_groups = []
-#     paginator = ec2.get_paginator('describe_security_groups')
-#     security_groups_pages = paginator.paginate()
-#     for page in security_groups_pages:
-#         security_groups = security_groups +page["SecurityGroups"]
-#     return security_groups
-
-# def load_ebs(region):
-#     """Returns a list of all volumes in the given region.
-
-#     """
-#     ec2 = boto3.client('ec2',region)
-#     vols = []
-#     paginator = ec2.get_paginator('describe_volumes')
-#     vols_pages = paginator.paginate()
-#     for page in vols_pages:
-#         vols = vols + page["Volumes"]
-#     return vols
-
-# def get_instance_tags(instances,id):
-#     """Returns the tags from a given list of instances where the instance id equals to id. If not found an empty array is returned.
-
-#     """
-#     for instance in instances:
-#         if(instance["InstanceId"] == id):
-#             return instance["Tags"]
-#     return []
-
-# def del_sg(region,id):
-#     """Tries to delete a securitygroup. As only ununsed sgs can be removed True or False is returned in relations if the group could be removed.
-
-#     """
-#     ec2 = boto3.client('ec2',region)
-#     try:
-#         ec2.delete_security_group(GroupId=id)
-#         return True
-#     except:
-#         return False
