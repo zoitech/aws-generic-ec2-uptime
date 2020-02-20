@@ -7,6 +7,7 @@ import logging
 logger = logging.getLogger()
 logger.setLevel(logging.INFO)
 
+
 def lambda_handler(event, context):
     # if env variable MODE is undefined set default to 'PERMISSIVE', which means "no-changes".
     # values for "MODE" can be PERMISSIVE or ENFORCE
@@ -49,33 +50,42 @@ def lambda_handler(event, context):
         aws_helper.res_log("","[WARNING] Could not retrieve regions. Please check credentials.")
     print("Time: "+str(datetime.datetime.now().time().hour))
 
-def get_uptime_details(instance,region):
-    uptime_tag     = os.environ.get('UPTIME_TAG','Uptime')
-    uptime_default = os.environ.get('UPTIME_DEFAULT','n-n;n-n;n-n;n-n;n-n;n-n;n-n')
-    uptime_result  = uptime_default
+
+def get_uptime_details(instance, region):
+    uptime_tag = os.environ.get('UPTIME_TAG', 'Uptime')
+    uptime_default = os.environ.get(
+        'UPTIME_DEFAULT', 'n-n;n-n;n-n;n-n;n-n;n-n;n-n')
+    uptime_result = uptime_default
     # Check if tags are set
     if "Tags" in instance:
         instance_id = instance["InstanceId"]
-        aws_helper.res_log(instance_id,"Get uptime tag")
-        uptime_orginal = aws_helper.get_tag_value(instance["Tags"],uptime_tag)
+        aws_helper.res_log(instance_id, "Get uptime tag")
+        uptime_orginal = aws_helper.get_tag_value(instance["Tags"], uptime_tag)
         # check if uptime_tag set
         if uptime_orginal != None:
-            aws_helper.res_log(instance_id,"Has explicit value: {orginal}".format(orginal=uptime_orginal))
+            aws_helper.res_log(
+                instance_id, "Has explicit value: {orginal}".format(orginal=uptime_orginal))
             # Alias, are not allowed to hold ";"
             if ";" not in uptime_orginal:
-                aws_helper.res_log(instance_id,"Looks like an alias, try to get: UPTIME_{orginal}".format(orginal=uptime_orginal))
-                aws_helper.res_log(instance_id,"Has explicit value: {orginal}".format(orginal=uptime_orginal))
+                aws_helper.res_log(instance_id, "Looks like an alias, try to get: UPTIME_{orginal}".format(
+                    orginal=uptime_orginal))
+                aws_helper.res_log(
+                    instance_id, "Has explicit value: {orginal}".format(orginal=uptime_orginal))
                 # try to get from env
                 if ('UPTIME_'+uptime_orginal) in os.environ:
                     uptime_result = os.environ['UPTIME_'+uptime_orginal]
-                    aws_helper.res_log(instance_id,"Found Alias with value: {value}".format(value=uptime_result))
+                    aws_helper.res_log(
+                        instance_id, "Found Alias with value: {value}".format(value=uptime_result))
                 else:
-                    aws_helper.res_log(instance_id,"[INFO] No Alias found for: {orginal} (use default)".format(orginal=uptime_orginal))
+                    aws_helper.res_log(instance_id, "[INFO] No Alias found for: {orginal} (use default)".format(
+                        orginal=uptime_orginal))
             else:
-                aws_helper.res_log(instance_id,"[INFO] Use explicit value: {orginal}".format(orginal=uptime_orginal))
+                aws_helper.res_log(instance_id, "[INFO] Use explicit value: {orginal}".format(
+                    orginal=uptime_orginal))
                 uptime_result = uptime_orginal
         else:
-            aws_helper.res_log(instance_id,"[INFO] No Tag {tag} found, use default: {default}".format(tag=uptime_tag, default=uptime_default))
+            aws_helper.res_log(instance_id, "[INFO] No Tag {tag} found, use default: {default}".format(
+                tag=uptime_tag, default=uptime_default))
     else:
         aws_helper.res_log(instance_id,"[INFO] No tags found at all, use default: {default}".format(default=uptime_default))
     # validate value
@@ -85,13 +95,16 @@ def get_uptime_details(instance,region):
         uptime_result = uptime_default
     return transform_uptime(uptime_result)
 
+
 def transform_uptime(uptime):
     result = []
     splitted_uptime = uptime.split(";")
     for up in splitted_uptime:
         splitted_day_update = up.split("-")
-        result.append({"start":splitted_day_update[0],"stop":splitted_day_update[1]})
+        result.append(
+            {"start": splitted_day_update[0], "stop": splitted_day_update[1]})
     return result
+
 
 def instance_stop_required(uptime):
     now = datetime.datetime.utcnow()
@@ -100,6 +113,7 @@ def instance_stop_required(uptime):
         return True
     else:
         return False
+
 
 def instance_start_required(uptime):
     now = datetime.datetime.utcnow()
