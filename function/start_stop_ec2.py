@@ -47,7 +47,7 @@ def lambda_handler(event, context):
                     error_type, error_value = sys.exc_info()[:2]
                     aws_helper.res_log(instance_id,"[ERROR] Unexpected error {type}: {value}".format(type=error_type,value=error_value))
     else:
-        aws_helper.res_log("","[WARNING] Could not retrieve regions. Please check credentials.")
+        aws_helper.res_log("","[ERROR] Could not retrieve regions. Please check credentials.")
     print("Time: "+str(datetime.datetime.now().time().hour))
 
 
