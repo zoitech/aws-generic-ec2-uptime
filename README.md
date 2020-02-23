@@ -118,3 +118,6 @@ module "iam_saml" {
   source = "git::https://git.zoi.de/terraform-library/aws-generic-ec2-uptime.git?ref=1.0.0"  
 }
 ```
+
+## Authors
+Module managed by Graham and Emerson.
