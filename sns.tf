@@ -19,4 +19,6 @@ resource "aws_sns_topic" "alarm_ec2_uptime" {
   }
 }
 EOF
+
+  tags = var.sns_tags
 }
