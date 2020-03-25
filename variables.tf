@@ -1,3 +1,10 @@
+variable "region" {
+  default = "eu-central-1"
+}
+
+variable "account_alias" {
+}
+
 # cloud watch
 variable "enable_schedule" {
   type        = bool
@@ -6,8 +13,7 @@ variable "enable_schedule" {
 }
 
 variable "schedule" {
-  type = string
-  #default     = "0 22 * * ? *" (10pm, each day)
+  type        = string
   default     = "0 * * * ? *" # (every hour)
   description = "When cloudwatch will trigger the function ."
 }
@@ -62,7 +68,7 @@ variable "env_uptime_tag_name_variable" {
 variable "env_mode_variable" {
   description = "Enforce or set lambda to permissive"
   type        = string
-  default     = "ENFORCE" #"PERMISSIVE"
+  default     = "PERMISSIVE" #"ENFORCE"
 }
 
 # Tags

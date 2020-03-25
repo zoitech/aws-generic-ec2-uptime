@@ -11,9 +11,9 @@ logger.setLevel(logging.INFO)
 def lambda_handler(event, context):
     # if env variable MODE is undefined set default to 'PERMISSIVE', which means "no-changes".
     # values for "MODE" can be PERMISSIVE or ENFORCE
-    mode = os.environ.get('MODE','PERMISSIVE') 
+    mode = os.environ.get('MODE', 'PERMISSIVE')
     regions = aws_helper.load_regions()
-    # if regions have been retrieved: 
+    # if regions have been retrieved:
     if(len(regions) > 0):
         # look into each region
         for region_name in regions:
@@ -22,32 +22,39 @@ def lambda_handler(event, context):
             for instance in aws_helper.load_ec2_instances(region_name):
                 # retrieve the instance id
                 instance_id = instance["InstanceId"]
-                aws_helper.res_log(instance_id,"Start check")
+                aws_helper.res_log(instance_id, "Start check")
                 try:
                     # look for uptime tag in the instance.
-                    uptime = get_uptime_details(instance,region_name)
+                    uptime = get_uptime_details(instance, region_name)
                     # based on the instance's uptime_tag value and the lambda exection time, check if it's required to start the instance
                     start = instance_start_required(uptime)
                     # based on the instance's uptime_tag value and the lambda exection time, check if it's required to stop the instance
                     stop = instance_stop_required(uptime)
-                    aws_helper.res_log(instance_id,"Start now: {type}".format(type=str(start)))
-                    aws_helper.res_log(instance_id,"Stop now: {type}".format(type=str(stop)))
+                    aws_helper.res_log(
+                        instance_id, "Start now: {type}".format(type=str(start)))
+                    aws_helper.res_log(
+                        instance_id, "Stop now: {type}".format(type=str(stop)))
                     if start and not stop:
                         # Start the instance
-                        aws_helper.set_instance_msg(instance,region_name,"Instance started by uptime Tag")
-                        aws_helper.start_instance(instance,region_name,mode)
+                        aws_helper.set_instance_msg(
+                            instance, region_name, "Instance started by uptime Tag")
+                        aws_helper.start_instance(instance, region_name, mode)
                     if stop and not start:
                         # Stop the instance
-                        aws_helper.set_instance_msg(instance,region_name,"Shutdown reason: Planned stop by uptime Tag")
-                        aws_helper.stop_instance(instance,region_name,mode)
+                        aws_helper.set_instance_msg(
+                            instance, region_name, "Shutdown reason: Planned stop by uptime Tag")
+                        aws_helper.stop_instance(instance, region_name, mode)
                     if stop and start:
                         # Invalid behavour, write a log and don't touch the instance.
-                        aws_helper.res_log(instance_id,"[WARNING] Has an invalid behavior, start and stop at the same time should not be the case.")
+                        aws_helper.res_log(
+                            instance_id, "[WARNING] Has an invalid behavior, start and stop at the same time should not be the case.")
                 except:
                     error_type, error_value = sys.exc_info()[:2]
-                    aws_helper.res_log(instance_id,"[ERROR] Unexpected error {type}: {value}".format(type=error_type,value=error_value))
+                    aws_helper.res_log(instance_id, "[ERROR] Unexpected error {type}: {value}".format(
+                        type=error_type, value=error_value))
     else:
-        aws_helper.res_log("","[ERROR] Could not retrieve regions. Please check credentials.")
+        aws_helper.res_log(
+            "", "[ERROR] Could not retrieve regions. Please check credentials.")
     print("Time: "+str(datetime.datetime.now().time().hour))
 
 
@@ -87,11 +94,13 @@ def get_uptime_details(instance, region):
             aws_helper.res_log(instance_id, "[INFO] No Tag {tag} found, use default: {default}".format(
                 tag=uptime_tag, default=uptime_default))
     else:
-        aws_helper.res_log(instance_id,"[INFO] No tags found at all, use default: {default}".format(default=uptime_default))
+        aws_helper.res_log(instance_id, "[INFO] No tags found at all, use default: {default}".format(
+            default=uptime_default))
     # validate value
     re_pattern = re.compile(r'([0-9|n]{1,2}\-[0-9|n]{1,2};?){7}')
     if (re_pattern.match(uptime_result) == None):
-        aws_helper.res_log(instance_id,"[INFO] Uptime looks invalid, reset to default")
+        aws_helper.res_log(
+            instance_id, "[INFO] Uptime looks invalid, reset to default")
         uptime_result = uptime_default
     return transform_uptime(uptime_result)
 
