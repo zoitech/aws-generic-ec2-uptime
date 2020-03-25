@@ -47,12 +47,12 @@ def start_instance(instance, region, mode):
     """Starts an EC2 instance, if mode equals to 'ENFORCE'
 
         Params: 
-            instance (dict)   : RDS instance object.
+            instance (dict)   : EC2 instance object.
             region   (String) : AWS region alias 
             mode     (String) : [ENFORCE | PERMISSIVE]
     """
     instance_id = instance["InstanceId"]
-    if not instance["State"]["Name"] == "running":
+    if instance["State"]["Name"] == "stopped":
         if(mode == "ENFORCE"):
             res_log(instance_id, "Starting")
             ec2 = boto3.client('ec2', region)
@@ -74,7 +74,7 @@ def stop_instance(instance, region, mode):
 
     """
     instance_id = instance["InstanceId"]
-    if (not instance["State"]["Name"] == "stopped") and (not instance["State"]["Name"] == "terminated"):
+    if instance["State"]["Name"] == "running":
         if(mode == "ENFORCE"):
             res_log(instance_id, "Stopping")
             ec2 = boto3.client('ec2', region)
