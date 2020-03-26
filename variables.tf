@@ -1,3 +1,10 @@
+variable "region" {
+  default = "eu-central-1"
+}
+
+variable "account_alias" {
+}
+
 # cloud watch
 variable "enable_schedule" {
   type        = bool
@@ -6,8 +13,7 @@ variable "enable_schedule" {
 }
 
 variable "schedule" {
-  type = string
-  #default     = "0 22 * * ? *" (10pm, each day)
+  type        = string
   default     = "0 * * * ? *" # (every hour)
   description = "When cloudwatch will trigger the function ."
 }
@@ -62,10 +68,24 @@ variable "env_uptime_tag_name_variable" {
 variable "env_mode_variable" {
   description = "Enforce or set lambda to permissive"
   type        = string
-  default     = "ENFORCE" #"PERMISSIVE"
+  default     = "PERMISSIVE" #"ENFORCE"
 }
 
+# Tags
+variable "cwma_tags" {
+  description = "Tags for the cloud watch metric alarms"
+  type        = map(string)
+  default     = {}
+}
 
+variable "lambda_tags" {
+  description = "Tags for the lambda function"
+  type        = map(string)
+  default     = {}
+}
 
-
-
+variable "sns_tags" {
+  description = "Tags for the SNS topic"
+  type        = map(string)
+  default     = {}
+}

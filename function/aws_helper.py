@@ -4,6 +4,7 @@ import re
 import logging
 logger = logging.getLogger()
 
+
 def load_regions():
     """Returns a list of all regions.
         Params:
@@ -135,5 +136,5 @@ def res_log(id, message, lvl=logging.INFO):
             message (String) : Log message
             lvl     (Object) : Log level
     """
-    full_message="{id}\t{message}".format(id=id,message=message)
+    full_message = "{id}\t{message}".format(id=id, message=message)
     logger.log(lvl, full_message)
