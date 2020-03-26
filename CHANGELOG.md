@@ -1,3 +1,8 @@
+## 1.0.2
+
+BUG FIX
+* Check for terminated instances to prevent error message "UnboundLocalErrror" when starting/stopping.
+
 ## 1.0.0
 
 * Initial Release
