@@ -115,7 +115,7 @@ Please refer to [CHANGELOG.md](CHANGELOG.md) for the latest release.
 
 ```hcl
 module "iam_saml" {
-  source = "git::https://git.zoi.de/terraform-library/aws-generic-ec2-uptime.git?ref=1.0.0"  
+  source = "git::https://git.zoi.de/terraform-library/aws-generic-ec2-uptime.git?ref=1.0.2"  
 }
 ```
 
