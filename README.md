@@ -17,18 +17,18 @@ This module creates the following resources:
 
 ## Usage
 
-The module requires no inputs to run:
-
 ```hcl
 module "ec2_uptime" {
-  source = "git::https://git.zoi.de/terraform-library/aws-generic-ec2-uptime.git"
+  source = "git::https://git.zoi.de/generic/tf-modules/aws-generic-ec2-uptime.git"
+  account_alias     = "ak-project-name"
+  region            = "eu-central-1"
 ```
 
-However it is possible to amend most variables such as schedule, names etc if desired:
+It is possible to amend most variables such as schedule, names etc if desired:
 
 ```hcl
 module "ec2_uptime" {
-  source = "git::https://git.zoi.de/terraform-library/aws-generic-ec2-uptime.git"
+  source = "git::https://git.zoi.de/generic/tf-modules/aws-generic-ec2-uptime.git"
   # cloudwatch
   enable_schedule = true
   schedule = "0 * * * ? *"
@@ -86,7 +86,7 @@ If no valid uptime is configured in the ec2 "uptime" tag (does not match the lam
 
 #### Enforce/Permissive Mode
 
-By default the variable "env_mode_variable" is set to "ENFORCE". This can also be set to "PERMISSIVE", which will prevent the lambda function from starting or stopping all ec2 instances.
+By default the variable "env_mode_variable" is set to "PERMISSIVE". This can also be set to "ENFORCE". Permissive will prevent the lambda function from starting or stopping all ec2 instances.
 
 ### ec2 Uptime Tag
 
@@ -115,7 +115,7 @@ Please refer to [CHANGELOG.md](CHANGELOG.md) for the latest release.
 
 ```hcl
 module "iam_saml" {
-  source = "git::https://git.zoi.de/terraform-library/aws-generic-ec2-uptime.git?ref=1.0.2"  
+  source = "git::https://git.zoi.de/generic/tf-modules/aws-generic-ec2-uptime.git?ref=1.0.2"  
 }
 ```
 
