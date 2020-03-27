@@ -114,10 +114,13 @@ Currently it is no possible to automatically subscribe emails to an SNS topic vi
 Please refer to [CHANGELOG.md](CHANGELOG.md) for the latest release.
 
 ```hcl
-module "iam_saml" {
-  source = "git::https://git.zoi.de/generic/tf-modules/aws-generic-ec2-uptime.git?ref=1.0.2"  
+module "ec2_uptime" {
+  source            = "git::https://git.zoi.de/generic/tf-modules/aws-generic-ec2-uptime.git?ref=1.0.2"
+  account_alias     = "ak-project-name"
+  region            = "eu-central-1"
 }
 ```
 
 ## Authors
+
 Module managed by Graham and Emerson.
