@@ -34,20 +34,29 @@ def lambda_handler(event, context):
                         instance_id, "Start now: {type}".format(type=str(start)))
                     aws_helper.res_log(
                         instance_id, "Stop now: {type}".format(type=str(stop)))
+                    # Start the instance
                     if start and not stop:
-                        # Start the instance
-                        aws_helper.set_instance_msg(
-                            instance, region_name, "Instance started by uptime Tag")
-                        aws_helper.start_instance(instance, region_name, mode)
+                        state = aws_helper.get_instance_state(instance, region_name)
+                        if state == "stopped":
+                            aws_helper.start_instance(instance, region_name, mode)
+                            aws_helper.set_instance_msg(instance, region_name, "Instance started by uptime Tag")
+                        else:
+                            aws_helper.res_log(instance_id, "[WARNING] Instance {instance} found in transitional state {state} could not be started.".format(instance=instance_id, state=state))
+                    # Stop the instance
                     if stop and not start:
-                        # Stop the instance
-                        aws_helper.set_instance_msg(
-                            instance, region_name, "Shutdown reason: Planned stop by uptime Tag")
-                        aws_helper.stop_instance(instance, region_name, mode)
+                        state = aws_helper.get_instance_state(instance, region_name)
+                        if state == "running":
+                            aws_helper.stop_instance(instance, region_name, mode)
+                            aws_helper.set_instance_msg(instance, region_name, "Shutdown reason: Planned stop by uptime Tag")
+                        else:
+                            aws_helper.res_log(instance_id, "[WARNING] Instance {instance} found in transitional state {state} could not be stopped.".format(
+                                instance=instance_id, state=state))
                     if stop and start:
-                        # Invalid behavour, write a log and don't touch the instance.
+                        # Invalid behavior, write a log and don't touch the instance.
                         aws_helper.res_log(
                             instance_id, "[WARNING] Has an invalid behavior, start and stop at the same time should not be the case.")
+                except UnboundLocalError:
+                    aws_helper.res_log(instance_id, "[WARNING] Could not start or stop the instance {instance}.".format(instance=instance_id))
                 except:
                     error_type, error_value = sys.exc_info()[:2]
                     aws_helper.res_log(instance_id, "[ERROR] Unexpected error {type}: {value}".format(
