@@ -1,3 +1,9 @@
+## 1.0.3
+
+BUG FIX
+* Check the state of an instance before starting/stopping.
+* Fixed typos in log messages.
+
 ## 1.0.2
 
 BUG FIX
