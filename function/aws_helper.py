@@ -44,6 +44,25 @@ def load_ec2_instances(region):
         return []
 
 
+def get_instance_state(instance, region):
+    """Returns the state of a specific instance
+
+    Params: 
+        instance (dict)   : EC2 instance object
+        region   (String) : AWS region alias 
+
+    Returns: String (pending | running | shutting-down | terminated | stopping | stopped)
+    """
+    instance_id = instance["InstanceId"]
+
+    try:
+        ec2 = boto3.client('ec2', region)
+        return ec2.describe_instance_status(InstanceIds=[instance_id], IncludeAllInstances=True).get("InstanceStatuses")[0].get("InstanceState").get("Name")
+    except:
+        print("[INFO] Couldn't find the EC2 instance {instance}.".format(instance=instance_id), logging.INFO)
+        return "NULL"
+
+
 def start_instance(instance, region, mode):
     """Starts an EC2 instance, if mode equals to 'ENFORCE'
 
