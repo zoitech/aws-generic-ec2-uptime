@@ -1,3 +1,11 @@
+## 2.0.0
+
+ENHANCEMENT:
+* Upgrade to terraform 0.13 [#3](https://git.zoi.de/generic/tf-modules/aws-generic-ec2-uptime/-/issues/3)
+
+BACKWARDS INCOMPATIBILITIES / NOTES:
+* Terraform version 0.13.x
+
 ## 1.0.3
 
 BUG FIX
