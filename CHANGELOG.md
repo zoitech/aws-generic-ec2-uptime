@@ -1,3 +1,7 @@
+## 2.1.0
+
+* Update runtime from python 3.6 to python 3.8 [#4](https://git.zoi.de/generic/tf-modules/aws-generic-ec2-uptime/-/issues/4)
+
 ## 2.0.0
 
 ENHANCEMENT:
