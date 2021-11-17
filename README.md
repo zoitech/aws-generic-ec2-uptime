@@ -115,7 +115,7 @@ Please refer to [CHANGELOG.md](CHANGELOG.md) for the latest release.
 
 ```hcl
 module "ec2_uptime" {
-  source            = "git::https://git.zoi.de/generic/tf-modules/aws-generic-ec2-uptime.git?ref=2.1.0"
+  source            = "git::https://git.zoi.de/generic/tf-modules/aws-generic-ec2-uptime.git?ref=3.1.0"
   account_alias     = "ak-project-name"
   region            = "eu-central-1"
 }
