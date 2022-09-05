@@ -1,3 +1,7 @@
+## 3.4.0
+ENHANCEMENTS:
+* Add support for encrypted EBS volumes [#2](https://git.zoi.de/generic/tf-modules/aws-generic-ec2-uptime/-/issues/2)
+
 ## 3.3.0
 ENHANCEMENTS:
 * Upgraded python to version 3.9
