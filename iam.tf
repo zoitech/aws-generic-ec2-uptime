@@ -20,13 +20,15 @@ EOF
 }
 
 resource "aws_iam_policy" "basic" {
-  name        = "${var.function_role_name}_permissions"
+  name = "${var.function_role_name}_permissions"
+
   description = "Basic Exec policy"
   policy      = local.role_permissions
 }
 
 resource "aws_iam_policy" "logging" {
-  name        = "${var.function_role_name}_logging"
+  name = "${var.function_role_name}_logging"
+
   description = "Logging policy"
 
   policy = <<EOF
@@ -45,7 +47,34 @@ resource "aws_iam_policy" "logging" {
       ]
 }
 EOF
+}
 
+resource "aws_iam_policy" "kms_api_call" {
+  count = local.support_ebs_encryption_key_arn
+  name  = "${var.function_role_name}_kms-api-calls"
+
+  description = "Allow Lambda to perform KMS calls"
+
+  policy = <<EOF
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "VisualEditor0",
+            "Effect": "Allow",
+            "Action": [
+                "kms:Decrypt",
+                "kms:ReEncrypt*",
+                "kms:Encrypt",
+                "kms:GenerateDataKey*",
+                "kms:DescribeKey",
+                "kms:CreateGrant"
+            ],
+            "Resource": "${var.ebs_encryption_key_arn}"
+        }
+    ]
+}
+EOF
 }
 
 resource "aws_iam_role_policy_attachment" "basic_exec" {
@@ -56,5 +85,13 @@ resource "aws_iam_role_policy_attachment" "basic_exec" {
 resource "aws_iam_role_policy_attachment" "basic_logging" {
   role       = aws_iam_role.lambda.name
   policy_arn = aws_iam_policy.logging.arn
+}
+
+resource "aws_iam_role_policy_attachment" "kms_api_call" {
+  count = local.support_ebs_encryption_key_arn
+
+  role = aws_iam_role.lambda.name
+  #policy_arn = aws_iam_policy.kms_api_call.arn
+  policy_arn = aws_iam_policy.kms_api_call[0].arn
 }
 

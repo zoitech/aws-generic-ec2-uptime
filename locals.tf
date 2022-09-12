@@ -21,4 +21,6 @@ locals {
   env_mode_variable = {
     MODE = var.env_mode_variable #"PERMISSIVE"
   }
+
+  support_ebs_encryption_key_arn = length(var.ebs_encryption_key_arn) > 0 ? 1 : 0
 }

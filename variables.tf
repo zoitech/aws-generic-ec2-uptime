@@ -89,3 +89,9 @@ variable "sns_tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "ebs_encryption_key_arn" {
+  description = "ARN of the EBS encryption key"
+  type        = string
+  default     = ""
+}
