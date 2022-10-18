@@ -70,7 +70,8 @@ The following uptime tag values are defined and evaluated by default via the var
 * UPTIME_DEFAULT = "n-n;n-n;n-n;n-n;n-n;n-n;n-n"
 
 There are 7 blocks (mo-so) sperated by a ";".  
-The left hand side of the block describes the start time, and the right hand side the stop time.  
+The left hand side of the block describes the start time, and the right hand side the stop time. 
+
 A value of "n" implies the server's start or stop time should not be checked or handled.  
 
 
@@ -88,19 +89,19 @@ If no valid uptime is configured in the ec2 "uptime" tag (does not match the lam
 
 By default the variable "env_mode_variable" is set to "PERMISSIVE". This can also be set to "ENFORCE". Permissive will prevent the lambda function from starting or stopping all ec2 instances.
 
-### ec2 Uptime Tag
+### EC2 Uptime Tag
 
-ec2 instances are managed via their "uptime" tag. By default the tag key's name is "uptime", but this can be changed if you desire.
+EC2 instances are managed via their "uptime" tag. By default the tag key's name is "uptime", but this can be changed if you desire.
 
-Based on the default configuration mentioned above, the following values would be supported in an ec2' "uptime" tag:
+Based on the default configuration mentioned above, the following values would be supported in an EC2' "uptime" tag:
 
 ```hcl
-24x7
 0x7
-24x5
-24x6
 14x5
 14x6
+24x5
+24x6
+24x7
 ```
 
 ### Monitoring and Alerts
@@ -181,6 +182,7 @@ No modules.
 | <a name="input_schedule"></a> [schedule](#input\_schedule) | When cloudwatch will trigger the function . | `string` | `"0 * * * ? *"` | no |
 | <a name="input_sns_tags"></a> [sns\_tags](#input\_sns\_tags) | Tags for the SNS topic | `map(string)` | `{}` | no |
 | <a name="input_timeout"></a> [timeout](#input\_timeout) | How long the lambda should run before being stopped in seconds | `string` | `"180"` | no |
+| <a name="ebs_encryption_key_arn"></a> [ebs_encryption_key_arn](#input\_ebs_encryption_key_arn) | ARN of EVS encryption key | `string` | `""` | no |
 
 ## Outputs
 
