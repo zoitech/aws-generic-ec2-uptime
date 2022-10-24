@@ -24,7 +24,7 @@ module "ec2_uptime" {
   region            = "eu-central-1"
 ```
 
-It is possible to amend most variables such as schedule, names etc if desired:
+It is possible to amend most variables such as schedule, names, etc., if desired:
 
 ```hcl
 module "ec2_uptime" {
@@ -50,6 +50,7 @@ module "ec2_uptime" {
   }
   env_uptime_tag_name_variable = "uptime"
   env_mode_variable            = "ENFORCE"
+  ebs_encryption_key_arn       = "arn:aws:kms:eu-west-1:000000000000:key/01b6ed57-4c12-450d-81f4-0783a531c996"
 }
 ```
 
@@ -81,13 +82,13 @@ Examples:
 - `n-22`: never start, stops at 10pm.
 
 
-If no valid uptime is configured in the ec2 "uptime" tag (does not match the lambda uptime environment variables), **the UPTIME_DEFAULT = "n-n;n-n;n-n;n-n;n-n;n-n;n-n"** will be used. This will **not** start or stop an ec2 instance.
+If no valid uptime is configured in the EC2 "uptime" tag (does not match the lambda uptime environment variables), **the UPTIME_DEFAULT = "n-n;n-n;n-n;n-n;n-n;n-n;n-n"** will be used. This will **not** start or stop an EC2 instance.
 
 ```UPTIME_<Alias>```: The resolution of an alias in the "uptime"'s tag value such as 24x7, will result to: (UPTIME_24x7).
 
 #### Enforce/Permissive Mode
 
-By default the variable "env_mode_variable" is set to "PERMISSIVE". This can also be set to "ENFORCE". Permissive will prevent the lambda function from starting or stopping all ec2 instances.
+By default, the variable "env_mode_variable" is set to "PERMISSIVE". This can also be set to "ENFORCE". Permissive will prevent the lambda function from starting or stopping all EC2 instances.
 
 ### EC2 Uptime Tag
 
@@ -121,6 +122,12 @@ module "ec2_uptime" {
   region            = "eu-central-1"
 }
 ```
+
+### Encrypted EBS volumes
+
+When EC2 instances in a given account have encrypted EBS volumes, you must set the encryption key ARN with the `ebs_encryption_key_arn` variable. 
+
+Adding the encryption key ARN will prevent an issue where Uptime lambda cannot start EC2 instances with encrypted EBS volumes.
 
 ## Authors
 
