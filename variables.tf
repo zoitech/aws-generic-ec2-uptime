@@ -90,6 +90,8 @@ variable "sns_tags" {
   default     = {}
 }
 
+# If the account uses encrypted EBS volumes, specify the ARN of the 
+# encryption key so that the uptime lambda can start the instances.
 variable "ebs_encryption_key_arn" {
   description = "ARN of the EBS encryption key"
   type        = string

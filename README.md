@@ -50,6 +50,9 @@ module "ec2_uptime" {
   }
   env_uptime_tag_name_variable = "uptime"
   env_mode_variable            = "ENFORCE"
+  
+  # If the account uses encrypted EBS volumes, specify the ARN of the 
+  # encryption key so that the uptime lambda can start the instances.
   ebs_encryption_key_arn       = "arn:aws:kms:eu-west-1:000000000000:key/01b6ed57-4c12-450d-81f4-0783a531c996"
 }
 ```
