@@ -24,7 +24,7 @@ module "ec2_uptime" {
   region            = "eu-central-1"
 ```
 
-It is possible to amend most variables such as schedule, names etc if desired:
+It is possible to amend most variables such as schedule, names, etc., if desired:
 
 ```hcl
 module "ec2_uptime" {
@@ -50,6 +50,10 @@ module "ec2_uptime" {
   }
   env_uptime_tag_name_variable = "uptime"
   env_mode_variable            = "ENFORCE"
+  
+  # If the account uses encrypted EBS volumes, specify the ARN of the 
+  # encryption key so that the uptime lambda can start the instances.
+  ebs_encryption_key_arn       = "arn:aws:kms:eu-west-1:000000000000:key/01b6ed57-4c12-450d-81f4-0783a531c996"
 }
 ```
 
@@ -70,7 +74,8 @@ The following uptime tag values are defined and evaluated by default via the var
 * UPTIME_DEFAULT = "n-n;n-n;n-n;n-n;n-n;n-n;n-n"
 
 There are 7 blocks (mo-so) sperated by a ";".  
-The left hand side of the block describes the start time, and the right hand side the stop time.  
+The left hand side of the block describes the start time, and the right hand side the stop time. 
+
 A value of "n" implies the server's start or stop time should not be checked or handled.  
 
 
@@ -80,27 +85,27 @@ Examples:
 - `n-22`: never start, stops at 10pm.
 
 
-If no valid uptime is configured in the ec2 "uptime" tag (does not match the lambda uptime environment variables), **the UPTIME_DEFAULT = "n-n;n-n;n-n;n-n;n-n;n-n;n-n"** will be used. This will **not** start or stop an ec2 instance.
+If no valid uptime is configured in the EC2 "uptime" tag (does not match the lambda uptime environment variables), **the UPTIME_DEFAULT = "n-n;n-n;n-n;n-n;n-n;n-n;n-n"** will be used. This will **not** start or stop an EC2 instance.
 
 ```UPTIME_<Alias>```: The resolution of an alias in the "uptime"'s tag value such as 24x7, will result to: (UPTIME_24x7).
 
 #### Enforce/Permissive Mode
 
-By default the variable "env_mode_variable" is set to "PERMISSIVE". This can also be set to "ENFORCE". Permissive will prevent the lambda function from starting or stopping all ec2 instances.
+By default, the variable "env_mode_variable" is set to "PERMISSIVE". This can also be set to "ENFORCE". Permissive will prevent the lambda function from starting or stopping all EC2 instances.
 
-### ec2 Uptime Tag
+### EC2 Uptime Tag
 
-ec2 instances are managed via their "uptime" tag. By default the tag key's name is "uptime", but this can be changed if you desire.
+EC2 instances are managed via their "uptime" tag. By default the tag key's name is "uptime", but this can be changed if you desire.
 
-Based on the default configuration mentioned above, the following values would be supported in an ec2' "uptime" tag:
+Based on the default configuration mentioned above, the following values would be supported in an EC2' "uptime" tag:
 
 ```hcl
-24x7
 0x7
-24x5
-24x6
 14x5
 14x6
+24x5
+24x6
+24x7
 ```
 
 ### Monitoring and Alerts
@@ -120,6 +125,12 @@ module "ec2_uptime" {
   region            = "eu-central-1"
 }
 ```
+
+### Encrypted EBS volumes
+
+When EC2 instances in a given account have encrypted EBS volumes, you must set the encryption key ARN with the `ebs_encryption_key_arn` variable. 
+
+Adding the encryption key ARN will prevent an issue where Uptime lambda cannot start EC2 instances with encrypted EBS volumes.
 
 ## Authors
 
@@ -181,6 +192,7 @@ No modules.
 | <a name="input_schedule"></a> [schedule](#input\_schedule) | When cloudwatch will trigger the function . | `string` | `"0 * * * ? *"` | no |
 | <a name="input_sns_tags"></a> [sns\_tags](#input\_sns\_tags) | Tags for the SNS topic | `map(string)` | `{}` | no |
 | <a name="input_timeout"></a> [timeout](#input\_timeout) | How long the lambda should run before being stopped in seconds | `string` | `"180"` | no |
+| <a name="ebs_encryption_key_arn"></a> [ebs_encryption_key_arn](#input\_ebs_encryption_key_arn) | ARN of EVS encryption key | `string` | `""` | no |
 
 ## Outputs
 
