@@ -1,3 +1,7 @@
+## 3.4.1
+ENHANCEMENTS:
+* Add TagsForResource permissions [#11](https://git.zoi.de/generic/tf-modules/aws-generic-ec2-uptime/-/issues/11)
+
 ## 3.4.0
 ENHANCEMENTS:
 * Add support for encrypted EBS volumes [#2](https://git.zoi.de/generic/tf-modules/aws-generic-ec2-uptime/-/issues/2)

@@ -30,8 +30,7 @@ resource "aws_iam_policy" "logging" {
   name = "${var.function_role_name}_logging"
 
   description = "Logging policy"
-
-  policy = <<EOF
+  policy      = <<EOF
 {
     "Version": "2012-10-17",
     "Statement": [
@@ -39,7 +38,9 @@ resource "aws_iam_policy" "logging" {
           "Action": [
               "logs:CreateLogGroup",
               "logs:CreateLogStream",
-              "logs:PutLogEvents"
+              "logs:PutLogEvents",
+              "logs:TagResource",
+              "logs:ListTagsForResource"
           ],
           "Resource": "arn:aws:logs:*:*:*",
           "Effect": "Allow"
@@ -54,8 +55,7 @@ resource "aws_iam_policy" "kms_api_call" {
   name  = "${var.function_role_name}_kms-api-calls"
 
   description = "Allow Lambda to perform KMS calls"
-
-  policy = <<EOF
+  policy      = <<EOF
 {
     "Version": "2012-10-17",
     "Statement": [
@@ -90,8 +90,7 @@ resource "aws_iam_role_policy_attachment" "basic_logging" {
 resource "aws_iam_role_policy_attachment" "kms_api_call" {
   count = local.support_ebs_encryption_key_arn
 
-  role = aws_iam_role.lambda.name
-  #policy_arn = aws_iam_policy.kms_api_call.arn
+  role       = aws_iam_role.lambda.name
   policy_arn = aws_iam_policy.kms_api_call[0].arn
 }
 
