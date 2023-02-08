@@ -53,6 +53,7 @@ variable "env_uptime_variables" {
     UPTIME_0x7     = "n-20;n-20;n-20;n-20;n-20;n-20;n-20"
     UPTIME_24x5    = "4-n;4-n;4-n;4-n;4-20;n-20;n-20"
     UPTIME_24x6    = "4-n;4-n;4-n;4-n;4-n;4-20;n-20"
+    UPTIME_20x5    = "2-22;2-22;2-22;2-22;2-22;n-22;n-22"
     UPTIME_14x5    = "4-20;4-20;4-20;4-20;4-20;n-20;n-20"
     UPTIME_14x6    = "4-20;4-20;4-20;4-20;4-n;4-20;n-20"
     UPTIME_DEFAULT = "n-n;n-n;n-n;n-n;n-n;n-n;n-n"
