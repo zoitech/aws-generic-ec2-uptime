@@ -1,3 +1,7 @@
+## 3.5.0
+ENHANCEMENTS:
+* Implement 20x5 tag
+
 ## 3.4.1
 ENHANCEMENTS:
 * Add TagsForResource permissions [#11](https://git.zoi.de/generic/tf-modules/aws-generic-ec2-uptime/-/issues/11)
