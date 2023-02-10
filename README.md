@@ -42,6 +42,7 @@ module "ec2_uptime" {
   env_uptime_variables         = = {
     UPTIME_24x7    = "4-n;4-n;4-n;4-n;4-n;4-n;4-n"
     UPTIME_0x7     = "n-20;n-20;n-20;n-20;n-20;n-20;n-20"
+    UPTIME_20x5    = "1-21;1-21;1-21;1-21;1-21;n-21;n-21"
     UPTIME_24x5    = "4-n;4-n;4-n;4-n;4-20;n-20;n-20"
     UPTIME_24x6    = "4-n;4-n;4-n;4-n;4-n;4-20;n-20"
     UPTIME_14x5    = "4-20;4-20;4-20;4-20;4-20;n-20;n-20"
@@ -67,6 +68,7 @@ The following uptime tag values are defined and evaluated by default via the var
 
 * UPTIME_24x7    = "4-n;4-n;4-n;4-n;4-n;4-n;4-n"
 * UPTIME_0x7     = "n-20;n-20;n-20;n-20;n-20;n-20;n-20"
+* UPTIME_20x5    = "1-21;1-21;1-21;1-21;1-21;n-21;n-21"
 * UPTIME_24x5    = "4-n;4-n;4-n;4-n;4-20;n-20;n-20"
 * UPTIME_24x6    = "4-n;4-n;4-n;4-n;4-n;4-20;n-20"
 * UPTIME_14x5    = "4-20;4-20;4-20;4-20;4-20;n-20;n-20"
@@ -103,6 +105,7 @@ Based on the default configuration mentioned above, the following values would b
 0x7
 14x5
 14x6
+20x5
 24x5
 24x6
 24x7
@@ -183,7 +186,7 @@ No modules.
 | <a name="input_enable_schedule"></a> [enable\_schedule](#input\_enable\_schedule) | Defines if the function should be sheduled to run. | `bool` | `true` | no |
 | <a name="input_env_mode_variable"></a> [env\_mode\_variable](#input\_env\_mode\_variable) | Enforce or set lambda to permissive | `string` | `"PERMISSIVE"` | no |
 | <a name="input_env_uptime_tag_name_variable"></a> [env\_uptime\_tag\_name\_variable](#input\_env\_uptime\_tag\_name\_variable) | Uptime tag name | `string` | `"uptime"` | no |
-| <a name="input_env_uptime_variables"></a> [env\_uptime\_variables](#input\_env\_uptime\_variables) | A map of the required environment variables | `map(string)` | <pre>{<br>  "UPTIME_0x7": "n-20;n-20;n-20;n-20;n-20;n-20;n-20",<br>  "UPTIME_14x5": "4-20;4-20;4-20;4-20;4-20;n-20;n-20",<br>  "UPTIME_14x6": "4-20;4-20;4-20;4-20;4-n;4-20;n-20",<br>  "UPTIME_24x5": "4-n;4-n;4-n;4-n;4-20;n-20;n-20",<br>  "UPTIME_24x6": "4-n;4-n;4-n;4-n;4-n;4-20;n-20",<br>  "UPTIME_24x7": "4-n;4-n;4-n;4-n;4-n;4-n;4-n",<br>  "UPTIME_DEFAULT": "n-n;n-n;n-n;n-n;n-n;n-n;n-n"<br>}</pre> | no |
+| <a name="input_env_uptime_variables"></a> [env\_uptime\_variables](#input\_env\_uptime\_variables) | A map of the required environment variables | `map(string)` | <pre>{<br>  "UPTIME_0x7": "n-20;n-20;n-20;n-20;n-20;n-20;n-20",<br>  "UPTIME_14x5": "4-20;4-20;4-20;4-20;4-20;n-20;n-20",<br>  "UPTIME_14x6": "4-20;4-20;4-20;4-20;4-n;4-20;n-20", <br> "UPTIME_20x5": "1-21;1-21;1-21;1-21;1-21;n-21;n-21", <br>  "UPTIME_24x5": "4-n;4-n;4-n;4-n;4-20;n-20;n-20",<br>  "UPTIME_24x6": "4-n;4-n;4-n;4-n;4-n;4-20;n-20",<br>  "UPTIME_24x7": "4-n;4-n;4-n;4-n;4-n;4-n;4-n",<br>  "UPTIME_DEFAULT": "n-n;n-n;n-n;n-n;n-n;n-n;n-n"<br>}</pre> | no |
 | <a name="input_function_name"></a> [function\_name](#input\_function\_name) | The name of the function | `string` | `"svc-ec2-uptime"` | no |
 | <a name="input_function_role_name"></a> [function\_role\_name](#input\_function\_role\_name) | The name of the function role. | `string` | `"lambda-svc-ec2-uptime"` | no |
 | <a name="input_lambda_tags"></a> [lambda\_tags](#input\_lambda\_tags) | Tags for the lambda function | `map(string)` | `{}` | no |
