@@ -1,3 +1,10 @@
+## 4.0.0
+ENHANCEMENT:
+* Upgrade to terraform 1.4 [#12](https://git.zoi.de/generic/tf-modules/aws-generic-ec2-uptime/-/issues/12)
+
+BACKWARDS INCOMPATIBILITIES / NOTES:
+* Terraform version 1.4.x
+
 ## 3.5.0
 ENHANCEMENTS:
 * Implement 20x5 tag

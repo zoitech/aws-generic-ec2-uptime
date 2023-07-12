@@ -51,8 +51,8 @@ module "ec2_uptime" {
   }
   env_uptime_tag_name_variable = "uptime"
   env_mode_variable            = "ENFORCE"
-  
-  # If the account uses encrypted EBS volumes, specify the ARN of the 
+
+  # If the account uses encrypted EBS volumes, specify the ARN of the
   # encryption key so that the uptime lambda can start the instances.
   ebs_encryption_key_arn       = "arn:aws:kms:eu-west-1:000000000000:key/01b6ed57-4c12-450d-81f4-0783a531c996"
 }
@@ -75,10 +75,10 @@ The following uptime tag values are defined and evaluated by default via the var
 * UPTIME_14x6    = "4-20;4-20;4-20;4-20;4-n;4-20;n-20"
 * UPTIME_DEFAULT = "n-n;n-n;n-n;n-n;n-n;n-n;n-n"
 
-There are 7 blocks (mo-so) sperated by a ";".  
-The left hand side of the block describes the start time, and the right hand side the stop time. 
+There are 7 blocks (mo-so) sperated by a ";".
+The left hand side of the block describes the start time, and the right hand side the stop time.
 
-A value of "n" implies the server's start or stop time should not be checked or handled.  
+A value of "n" implies the server's start or stop time should not be checked or handled.
 
 
 Examples:
@@ -123,7 +123,7 @@ Please refer to [CHANGELOG.md](CHANGELOG.md) for the latest release.
 
 ```hcl
 module "ec2_uptime" {
-  source            = "git::https://git.zoi.de/generic/tf-modules/aws-generic-ec2-uptime.git?ref=3.3.0"
+  source            = "git::https://git.zoi.de/generic/tf-modules/aws-generic-ec2-uptime.git?ref=4.0.0"
   account_alias     = "ak-project-name"
   region            = "eu-central-1"
 }
@@ -131,7 +131,7 @@ module "ec2_uptime" {
 
 ### Encrypted EBS volumes
 
-When EC2 instances in a given account have encrypted EBS volumes, you must set the encryption key ARN with the `ebs_encryption_key_arn` variable. 
+When EC2 instances in a given account have encrypted EBS volumes, you must set the encryption key ARN with the `ebs_encryption_key_arn` variable.
 
 Adding the encryption key ARN will prevent an issue where Uptime lambda cannot start EC2 instances with encrypted EBS volumes.
 
