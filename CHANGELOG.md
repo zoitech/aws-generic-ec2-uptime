@@ -1,3 +1,7 @@
+## 3.5.1
+ENHANCEMENTS:
+* Upgraded python to version 3.11
+
 ## 3.5.0
 ENHANCEMENTS:
 * Implement 20x5 tag
