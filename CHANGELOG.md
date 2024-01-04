@@ -1,3 +1,8 @@
+
+## 3.6.0
+ENHANCEMENTS:
+* Added CloudWatch retention policy variable and set default retention period as 90 days.
+
 ## 3.5.1
 ENHANCEMENTS:
 * Upgraded python to version 3.11
