@@ -2,7 +2,8 @@ resource "aws_cloudwatch_event_rule" "uptime_lambda" {
   name                = "trigger-lambda-${var.function_name}"
   description         = "Trigger the lambda ${var.function_name}"
   schedule_expression = "cron(${var.schedule})"
-  is_enabled          = local.enable_schedule
+  #is_enabled          = local.enable_schedule
+  state = local.enable_schedule ? "ENABLED" : "DISABLED"
 }
 
 resource "aws_cloudwatch_event_target" "uptime_lambda" {
@@ -13,7 +14,8 @@ resource "aws_cloudwatch_event_target" "uptime_lambda" {
 
 # log group
 resource "aws_cloudwatch_log_group" "ec2_uptime" {
-  name = local.ec2_uptime_log_group
+  name              = local.ec2_uptime_log_group
+  retention_in_days = var.cloudwatch_log_retention_in_days
 
   tags = {
     creation = "terraform"

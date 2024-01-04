@@ -98,3 +98,9 @@ variable "ebs_encryption_key_arn" {
   type        = string
   default     = ""
 }
+
+variable "cloudwatch_log_retention_in_days" {
+  description = "The number of days you want to retain log events in the specified log group."
+  type        = number
+  default     = 90
+}
