@@ -196,6 +196,7 @@ No modules.
 | <a name="input_sns_tags"></a> [sns\_tags](#input\_sns\_tags) | Tags for the SNS topic | `map(string)` | `{}` | no |
 | <a name="input_timeout"></a> [timeout](#input\_timeout) | How long the lambda should run before being stopped in seconds | `string` | `"180"` | no |
 | <a name="ebs_encryption_key_arn"></a> [ebs_encryption_key_arn](#input\_ebs_encryption_key_arn) | ARN of EVS encryption key | `string` | `""` | no |
+| <a name="cloudwatch_log_retention_in_days"></a> [cloudwatch_log_retention_in_days](#input\_cloudwatch_log_retention_in_days) | Number of days to retain CloudWatch logs | `number` | `90` | no |
 
 ## Outputs
 
