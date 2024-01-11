@@ -3,6 +3,9 @@
 ENHANCEMENTS:
 * Added CloudWatch retention policy variable and set default retention period as 90 days.
 
+DEPRECATION
+* Parameter `is_enabled` will be removed in future versions of this module. For further information refer to the [official documentation](https://registry.terraform.io/providers/hashicorp/aws/5.27.0/docs/resources/cloudwatch_event_rule#is_enabled).
+
 ## 3.5.1
 ENHANCEMENTS:
 * Upgraded python to version 3.11
