@@ -1,3 +1,6 @@
+## 3.6.1
+ENHANCEMENTS:
+* Changing parameter `is_enabled` to `state`.
 
 ## 3.6.0
 ENHANCEMENTS:
