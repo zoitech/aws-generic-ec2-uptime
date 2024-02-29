@@ -1,3 +1,7 @@
+## 3.6.2
+BUG FIX:
+* Fixing missing commas in Locals.
+
 ## 3.6.1
 ENHANCEMENTS:
 * Changing parameter `is_enabled` to `state`.
