@@ -1,8 +1,8 @@
 locals {
-  create_ec2_uptime_resources = ( var.enable_ec2_uptime_module ? 1 : 0 )
-  filename         = "ec2uptimefunction"
-  enable_schedule  = (var.enable_schedule == true ? "ENABLED" : "DISABLED")
-  role_permissions = (var.role_permissions == "" ? file("${path.module}/svc_ec2_uptime.json") : var.role_permissions)
+  create_ec2_uptime_resources = (var.enable_ec2_uptime_module ? 1 : 0)
+  filename                    = "ec2uptimefunction"
+  enable_schedule             = (var.enable_schedule == true ? "ENABLED" : "DISABLED")
+  role_permissions            = (var.role_permissions == "" ? file("${path.module}/svc_ec2_uptime.json") : var.role_permissions)
 
   # cloudwatch
   # log group

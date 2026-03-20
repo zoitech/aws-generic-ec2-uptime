@@ -107,7 +107,7 @@ resource "aws_cloudwatch_log_metric_filter" "lambda_python_error" {
 
 resource "aws_cloudwatch_metric_alarm" "lambda_python_error" {
   count = local.create_ec2_uptime_resources
-  
+
   alarm_name          = "${var.account_alias}-lambda-${var.function_name}_Python-Error"
   comparison_operator = "GreaterThanThreshold"
   evaluation_periods  = "1"
