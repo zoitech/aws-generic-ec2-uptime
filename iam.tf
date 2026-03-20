@@ -87,21 +87,21 @@ EOF
 resource "aws_iam_role_policy_attachment" "basic_exec" {
   count = local.create_ec2_uptime_resources
 
-  role       = aws_iam_role.lambda.name
-  policy_arn = aws_iam_policy.basic.arn
+  role       = aws_iam_role.lambda[count.index].name
+  policy_arn = aws_iam_policy.basic[count.index].arn
 }
 
 resource "aws_iam_role_policy_attachment" "basic_logging" {
   count = local.create_ec2_uptime_resources
 
-  role       = aws_iam_role.lambda.name
-  policy_arn = aws_iam_policy.logging.arn
+  role       = aws_iam_role.lambda[count.index].name
+  policy_arn = aws_iam_policy.logging[count.index].arn
 }
 
 resource "aws_iam_role_policy_attachment" "kms_api_call" {
   count = local.support_ebs_encryption_key_arn
 
-  role       = aws_iam_role.lambda.name
+  role       = aws_iam_role.lambda[count.index].name
   policy_arn = aws_iam_policy.kms_api_call[0].arn
 }
 

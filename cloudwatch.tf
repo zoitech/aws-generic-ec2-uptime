@@ -48,7 +48,7 @@ resource "aws_cloudwatch_metric_alarm" "lambda_execution_error" {
   }
 
   alarm_description = "Monitors if ${var.function_name} failed to execute"
-  alarm_actions     = [aws_sns_topic.alarm_ec2_uptime.arn]
+  alarm_actions     = [aws_sns_topic.alarm_ec2_uptime[count.index].arn]
 
   tags = var.cwma_tags
 }
@@ -80,7 +80,7 @@ resource "aws_cloudwatch_metric_alarm" "lambda_invocation_error" {
   }
 
   alarm_description = "Monitors if ${var.function_name} has stopped executing hourly"
-  alarm_actions     = [aws_sns_topic.alarm_ec2_uptime.arn]
+  alarm_actions     = [aws_sns_topic.alarm_ec2_uptime[count.index].arn]
 
   tags = var.cwma_tags
 }
@@ -112,7 +112,7 @@ resource "aws_cloudwatch_metric_alarm" "lambda_python_error" {
   comparison_operator = "GreaterThanThreshold"
   evaluation_periods  = "1"
   namespace           = "LogMetrics"
-  metric_name         = aws_cloudwatch_log_metric_filter.lambda_python_error.name
+  metric_name         = aws_cloudwatch_log_metric_filter.lambda_python_error[count.index].name
 
   period              = "60"
   statistic           = "Sum"
@@ -126,7 +126,7 @@ resource "aws_cloudwatch_metric_alarm" "lambda_python_error" {
   # }
 
   alarm_description = "Monitors if ${var.function_name} contains a python error"
-  alarm_actions     = [aws_sns_topic.alarm_ec2_uptime.arn]
+  alarm_actions     = [aws_sns_topic.alarm_ec2_uptime[count.index].arn]
 
   tags = var.cwma_tags
 }
