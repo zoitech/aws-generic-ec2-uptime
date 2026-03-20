@@ -10,9 +10,9 @@ resource "aws_cloudwatch_event_rule" "uptime_lambda" {
 resource "aws_cloudwatch_event_target" "uptime_lambda" {
   count = local.create_ec2_uptime_resources
 
-  rule      = aws_cloudwatch_event_rule.uptime_lambda.name
+  rule      = aws_cloudwatch_event_rule.uptime_lambda[count.index].name
   target_id = "TriggerLambdaEC2UptimeFunction"
-  arn       = aws_lambda_function.uptime.arn
+  arn       = aws_lambda_function.uptime[count.index].arn
 }
 
 # log group

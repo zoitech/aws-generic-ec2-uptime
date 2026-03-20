@@ -4,9 +4,9 @@ resource "aws_lambda_permission" "allow_cloudwatch" {
   statement_id = "AllowExecutionFromCloudWatch"
 
   action        = "lambda:InvokeFunction"
-  function_name = aws_lambda_function.uptime.function_name
+  function_name = aws_lambda_function.uptime[count.index].function_name
   principal     = "events.amazonaws.com"
-  source_arn    = aws_cloudwatch_event_rule.uptime_lambda.arn
+  source_arn    = aws_cloudwatch_event_rule.uptime_lambda[count.index].arn
 
 }
 
