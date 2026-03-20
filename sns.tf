@@ -1,5 +1,8 @@
 resource "aws_sns_topic" "alarm_ec2_uptime" {
+  count = local.create_ec2_uptime_resources
+
   name            = local.sns_topic_name_ec2_uptime
+  
   delivery_policy = <<EOF
 {
   "http": {

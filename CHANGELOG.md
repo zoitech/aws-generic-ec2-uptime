@@ -1,3 +1,7 @@
+## 3.6.3
+ENHANCEMENT:
+* Adding variable `enable_ec2_uptime_module` to allow disabling the module. Defaults to `true` to maintain backward compatibility.
+
 ## 3.6.2
 BUG FIX:
 * Fixing missing commas in Locals.

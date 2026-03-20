@@ -1,4 +1,6 @@
 resource "aws_cloudwatch_event_rule" "uptime_lambda" {
+  count = local.create_ec2_uptime_resources
+
   name                = "trigger-lambda-${var.function_name}"
   description         = "Trigger the lambda ${var.function_name}"
   schedule_expression = "cron(${var.schedule})"
@@ -6,6 +8,8 @@ resource "aws_cloudwatch_event_rule" "uptime_lambda" {
 }
 
 resource "aws_cloudwatch_event_target" "uptime_lambda" {
+  count = local.create_ec2_uptime_resources
+
   rule      = aws_cloudwatch_event_rule.uptime_lambda.name
   target_id = "TriggerLambdaEC2UptimeFunction"
   arn       = aws_lambda_function.uptime.arn
@@ -13,6 +17,8 @@ resource "aws_cloudwatch_event_target" "uptime_lambda" {
 
 # log group
 resource "aws_cloudwatch_log_group" "ec2_uptime" {
+  count = local.create_ec2_uptime_resources
+
   name              = local.ec2_uptime_log_group
   retention_in_days = var.cloudwatch_log_retention_in_days
 
@@ -24,6 +30,8 @@ resource "aws_cloudwatch_log_group" "ec2_uptime" {
 # lambda function monitoring/alarms
 ## General lambda execution error
 resource "aws_cloudwatch_metric_alarm" "lambda_execution_error" {
+  count = local.create_ec2_uptime_resources
+
   alarm_name          = "${var.account_alias}-lambda-${var.function_name}_Execution-Error"
   comparison_operator = "GreaterThanThreshold"
   evaluation_periods  = "1"
@@ -47,6 +55,8 @@ resource "aws_cloudwatch_metric_alarm" "lambda_execution_error" {
 
 ## General lambda invocation error
 resource "aws_cloudwatch_metric_alarm" "lambda_invocation_error" {
+  count = local.create_ec2_uptime_resources
+
   alarm_name          = "${var.account_alias}-lambda-${var.function_name}_Hourly-Invocation-Error"
   comparison_operator = "LessThanThreshold"
   evaluation_periods  = "1"
@@ -78,6 +88,8 @@ resource "aws_cloudwatch_metric_alarm" "lambda_invocation_error" {
 ## python specific errors
 ### python error in script somewhere
 resource "aws_cloudwatch_log_metric_filter" "lambda_python_error" {
+  count = local.create_ec2_uptime_resources
+
   name           = "lambda-ec2-uptime_python-error"
   pattern        = "?Error ?error ?ERROR"
   log_group_name = local.ec2_uptime_log_group
@@ -94,6 +106,8 @@ resource "aws_cloudwatch_log_metric_filter" "lambda_python_error" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "lambda_python_error" {
+  count = local.create_ec2_uptime_resources
+  
   alarm_name          = "${var.account_alias}-lambda-${var.function_name}_Python-Error"
   comparison_operator = "GreaterThanThreshold"
   evaluation_periods  = "1"

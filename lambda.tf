@@ -1,5 +1,8 @@
 resource "aws_lambda_permission" "allow_cloudwatch" {
+  count = local.create_ec2_uptime_resources
+
   statement_id  = "AllowExecutionFromCloudWatch"
+  
   action        = "lambda:InvokeFunction"
   function_name = aws_lambda_function.uptime.function_name
   principal     = "events.amazonaws.com"
@@ -8,7 +11,10 @@ resource "aws_lambda_permission" "allow_cloudwatch" {
 }
 
 resource "aws_lambda_function" "uptime" {
+  count = local.create_ec2_uptime_resources
+  
   function_name    = var.function_name
+  
   filename         = "${local.filename}.zip"
   source_code_hash = data.archive_file.function.output_base64sha256
 

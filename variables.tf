@@ -104,3 +104,9 @@ variable "cloudwatch_log_retention_in_days" {
   type        = number
   default     = 90
 }
+
+variable "enable_ec2_uptime_module" {
+  description = "Enable or disable this module"
+  type        = bool
+  default     = true
+}
