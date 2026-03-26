@@ -135,6 +135,18 @@ When EC2 instances in a given account have encrypted EBS volumes, you must set t
 
 Adding the encryption key ARN will prevent an issue where Uptime lambda cannot start EC2 instances with encrypted EBS volumes.
 
+### Enable/Disable module
+
+By default, this module is enabled. To disable the creation of all resources within this module, set the variable `enable_ec2_uptime_module` to `false`.
+
+```hcl
+module "ec2_uptime" {
+  source = "..."
+
+  enable_ec2_uptime_module = false
+}
+```
+
 ## Authors
 
 Module managed by Graham and Emerson.

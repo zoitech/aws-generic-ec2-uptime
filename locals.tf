@@ -1,8 +1,8 @@
 locals {
-  #filename         = replace(replace(var.source_data, "/", "_"), "\\", "_")
-  filename         = "ec2uptimefunction"
-  enable_schedule  = (var.enable_schedule == true ? "ENABLED" : "DISABLED")
-  role_permissions = (var.role_permissions == "" ? file("${path.module}/svc_ec2_uptime.json") : var.role_permissions)
+  create_ec2_uptime_resources = (var.enable_ec2_uptime_module ? 1 : 0)
+  filename                    = "ec2uptimefunction"
+  enable_schedule             = (var.enable_schedule == true ? "ENABLED" : "DISABLED")
+  role_permissions            = (var.role_permissions == "" ? file("${path.module}/svc_ec2_uptime.json") : var.role_permissions)
 
   # cloudwatch
   # log group
@@ -22,5 +22,5 @@ locals {
     MODE = var.env_mode_variable #"PERMISSIVE"
   }
 
-  support_ebs_encryption_key_arn = length(var.ebs_encryption_key_arn) > 0 ? 1 : 0
+  support_ebs_encryption_key_arn = length(var.ebs_encryption_key_arn) > 0 && var.enable_ec2_uptime_module ? 1 : 0
 }
