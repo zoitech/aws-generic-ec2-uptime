@@ -1,4 +1,4 @@
-import start_stop
+import start_stop_ec2 as start_stop
 import unittest
 import datetime
 import json
@@ -52,6 +52,8 @@ class test_instance_stop_required(unittest.TestCase):
 
 
 class test_get_uptime_details(unittest.TestCase):
+    region = "eu-central-1"
+
     def setUp(self):
         self.dummy_instance_full = json.loads('{"InstanceId":"i-123",\
                                                    "Tags":[\
@@ -80,23 +82,23 @@ class test_get_uptime_details(unittest.TestCase):
         os.environ["UPTIME_24x5"] = "n-n;n-n;n-n;n-n;n-n;n-n;1-n"
 
     def test_full(self):
-        result = start_stop.get_uptime_details(self.dummy_instance_full)
+        result = start_stop.get_uptime_details(self.dummy_instance_full, self.region)
         self.assertEqual(result[6]['start'], 'n')
 
     def test_alias(self):
-        result = start_stop.get_uptime_details(self.dummy_instance_alias)
+        result = start_stop.get_uptime_details(self.dummy_instance_alias, self.region)
         self.assertEqual(result[6]['start'], '1')
 
     def test_none(self):
-        result = start_stop.get_uptime_details(self.dummy_instance_none)
+        result = start_stop.get_uptime_details(self.dummy_instance_none, self.region)
         self.assertEqual(result[6]['stop'], 'n')
 
     def test_invalide1(self):
-        result = start_stop.get_uptime_details(self.dummy_instance_invalide1)
+        result = start_stop.get_uptime_details(self.dummy_instance_invalide1, self.region)
         self.assertEqual(result[6]['stop'], 'n')
 
     def test_invalide2(self):
-        result = start_stop.get_uptime_details(self.dummy_instance_invalide2)
+        result = start_stop.get_uptime_details(self.dummy_instance_invalide2, self.region)
         self.assertEqual(result[6]['stop'], 'n')
 
 

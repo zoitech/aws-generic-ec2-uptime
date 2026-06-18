@@ -4,7 +4,8 @@ terraform {
       source = "hashicorp/archive"
     }
     aws = {
-      source = "hashicorp/aws"
+      source  = "hashicorp/aws"
+      version = ">= 5.32.0"
     }
   }
   required_version = ">= 1.0"

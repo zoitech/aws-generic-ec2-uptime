@@ -16,7 +16,7 @@ def load_regions():
         regions = s.get_available_regions('ec2')
         return regions
     except:
-        print("[ERROR] Fetching regions, fallback to empty list.", logging.ERROR)
+        logger.error("Fetching regions, fallback to empty list.")
         return []
 
 
@@ -39,8 +39,7 @@ def load_ec2_instances(region):
                     instances.append(instance)
         return instances
     except:
-        print("[INFO] Couldn't fetch EC2 instances in {region}.".format(
-            region=region), logging.INFO)
+        logger.info("Couldn't fetch EC2 instances in %s.", region)
         return []
 
 
@@ -59,7 +58,7 @@ def get_instance_state(instance, region):
         ec2 = boto3.client('ec2', region)
         return ec2.describe_instance_status(InstanceIds=[instance_id], IncludeAllInstances=True).get("InstanceStatuses")[0].get("InstanceState").get("Name")
     except:
-        print("[INFO] Couldn't find the EC2 instance {instance}.".format(instance=instance_id), logging.INFO)
+        logger.info("Couldn't find the EC2 instance %s.", instance_id)
         return "NULL"
 
 
