@@ -1,4 +1,4 @@
-from moto import mock_ec2
+from moto import mock_aws
 import aws_helper
 import unittest
 import json
@@ -102,7 +102,7 @@ class test_get_instance_tags(unittest.TestCase):
         self.assertEqual(result, [])
 
 
-@mock_ec2
+@mock_aws
 class test_load_sgs(unittest.TestCase):
     def setUp(self):
         mock_create_sg("test_1", "vpc-123456")
@@ -116,7 +116,7 @@ class test_load_sgs(unittest.TestCase):
         self.assertEqual(result[-1]["GroupName"], "test_1")
 
 
-@mock_ec2
+@mock_aws
 class test_del_sg(unittest.TestCase):
     def setUp(self):
         self.sg_id = mock_create_sg("test_2", "vpc-123456")
@@ -128,7 +128,7 @@ class test_del_sg(unittest.TestCase):
         self.assertEqual(len(before)-len(after), 1)
 
 
-@mock_ec2
+@mock_aws
 class test_load_ec2_instances(unittest.TestCase):
     def setUp(self):
         mock_run_instace("test_1", "24x7")
@@ -139,14 +139,14 @@ class test_load_ec2_instances(unittest.TestCase):
         self.assertEqual(len(result), 2)
 
 
-@mock_ec2
+@mock_aws
 class test_load_regions(unittest.TestCase):
     def test_hasLen(self):
         result = aws_helper.load_regions()
         self.assertEqual(len(result), 16)
 
 
-@mock_ec2
+@mock_aws
 class test_set_instance_msg(unittest.TestCase):
     def setUp(self):
         self.instance_id = mock_run_instace("test_1", "24x7")
@@ -165,6 +165,79 @@ class test_set_instance_msg(unittest.TestCase):
 # start_instance
 # set_ec2_tag
 # load_ebs
+
+
+# --- Logging behavior tests ---
+from unittest.mock import patch, MagicMock
+
+
+class test_load_regions_logging(unittest.TestCase):
+    @patch('aws_helper.boto3.session.Session', side_effect=Exception("connection error"))
+    @patch('aws_helper.logger')
+    def test_logs_error_on_exception(self, mock_logger, mock_session):
+        """load_regions() should call logger.error (not print) when an exception occurs."""
+        result = aws_helper.load_regions()
+        self.assertEqual(result, [])
+        mock_logger.error.assert_called_once()
+        # Verify the message content
+        call_args = mock_logger.error.call_args[0][0]
+        self.assertIn("Fetching regions", call_args)
+
+    @patch('aws_helper.boto3.session.Session', side_effect=Exception("connection error"))
+    @patch('builtins.print')
+    def test_does_not_use_print(self, mock_print, mock_session):
+        """load_regions() should NOT use print for error output."""
+        aws_helper.load_regions()
+        mock_print.assert_not_called()
+
+
+@mock_aws
+class test_load_ec2_instances_logging(unittest.TestCase):
+    @patch('aws_helper.boto3.client', side_effect=Exception("access denied"))
+    @patch('aws_helper.logger')
+    def test_logs_info_on_exception(self, mock_logger, mock_client):
+        """load_ec2_instances() should call logger.info (not print) when an exception occurs."""
+        result = aws_helper.load_ec2_instances("eu-central-1")
+        self.assertEqual(result, [])
+        mock_logger.info.assert_called_once()
+        call_args = mock_logger.info.call_args[0]
+        self.assertIn("eu-central-1", call_args)
+
+    @patch('aws_helper.boto3.client', side_effect=Exception("access denied"))
+    @patch('builtins.print')
+    def test_does_not_use_print(self, mock_print, mock_client):
+        """load_ec2_instances() should NOT use print for error output."""
+        aws_helper.load_ec2_instances("eu-central-1")
+        mock_print.assert_not_called()
+
+
+class test_get_instance_state_logging(unittest.TestCase):
+    @patch('aws_helper.boto3.client')
+    @patch('aws_helper.logger')
+    def test_logs_info_on_exception(self, mock_logger, mock_client):
+        """get_instance_state() should call logger.info (not print) when an exception occurs."""
+        mock_ec2 = MagicMock()
+        mock_ec2.describe_instance_status.side_effect = Exception("not found")
+        mock_client.return_value = mock_ec2
+
+        instance = {"InstanceId": "i-12345"}
+        result = aws_helper.get_instance_state(instance, "eu-central-1")
+        self.assertEqual(result, "NULL")
+        mock_logger.info.assert_called_once()
+        call_args = mock_logger.info.call_args[0]
+        self.assertIn("i-12345", call_args)
+
+    @patch('aws_helper.boto3.client')
+    @patch('builtins.print')
+    def test_does_not_use_print(self, mock_print, mock_client):
+        """get_instance_state() should NOT use print for error output."""
+        mock_ec2 = MagicMock()
+        mock_ec2.describe_instance_status.side_effect = Exception("not found")
+        mock_client.return_value = mock_ec2
+
+        instance = {"InstanceId": "i-12345"}
+        aws_helper.get_instance_state(instance, "eu-central-1")
+        mock_print.assert_not_called()
 
 
 if __name__ == '__main__':
